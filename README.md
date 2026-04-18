@@ -259,6 +259,3 @@ For issues and questions:
 3. Ensure all services are running
 4. Check network configuration and ports
 
-## License
-
-This project is for educational purposes. Please ensure compliance with relevant banking regulations before using in production.
