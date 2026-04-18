@@ -1,0 +1,101 @@
+<div class="employee-transactions">
+  <div class="header-section">
+    <h2>Transaction History</h2>
+    <button (click)="refreshTransactions()" class="btn-refresh">
+      <i class="fas fa-sync-alt"></i>
+      Refresh
+    </button>
+  </div>
+
+  <!-- Filters -->
+  <div class="filters">
+    <label>Type:
+      <select [(ngModel)]="typeFilter" (change)="applyFilters()">
+        <option value="">All</option>
+        <option *ngFor="let t of ['DEPOSIT','WITHDRAWAL','TRANSFER']" [value]="t">{{ t }}</option>
+      </select>
+    </label>
+
+    <label>Status:
+      <select [(ngModel)]="statusFilter" (change)="applyFilters()">
+        <option value="">All</option>
+        <option *ngFor="let s of ['PENDING','COMPLETED','FAILED']" [value]="s">{{ s }}</option>
+      </select>
+    </label>
+
+    <label>Date:
+      <input type="date" [(ngModel)]="dateFilter" (change)="applyFilters()" />
+    </label>
+
+    <label>Account Number:
+      <input type="text" [(ngModel)]="searchAccount" (input)="applyFilters()" placeholder="Search by account number" />
+    </label>
+
+    <label>Amount:
+      <input type="number" [(ngModel)]="amountFilter" (keyup.enter)="searchByAmount()" placeholder="Enter amount and press Enter" />
+    </label>
+
+    <!-- Reset button isolated -->
+    <div class="reset-btn">
+      <button (click)="resetFilters()">Reset</button>
+    </div>
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="errorMessage" class="alert alert-danger">
+    <i class="fas fa-exclamation-triangle"></i>
+    {{ errorMessage }}
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="loading" class="loading-state">
+    <div class="spinner"></div>
+    <p>Loading transactions...</p>
+  </div>
+
+  <!-- Transactions Table -->
+  <div *ngIf="!loading" class="transactions-container">
+    <div *ngIf="filtered.length === 0" class="no-transactions">
+      <p>No transactions found.</p>
+    </div>
+    
+    <div *ngIf="filtered.length > 0" class="table-wrapper">
+      <table class="transactions-table">
+        <thead>
+          <tr>
+            <th>Transaction ID</th>
+            <th>Account Number</th>
+            <th>Type</th>
+            <th>Amount</th>
+            <th>Status</th>
+            <th>Description</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let tx of filtered">
+            <td>{{ tx.transactionId }}</td>
+            <td>{{ getAccountNumber(tx) }}</td>
+            <td>
+              <span class="transaction-type type-{{ tx.transactionType.toLowerCase() }}">
+                {{ getTransactionTypeLabel(tx.transactionType) }}
+              </span>
+            </td>
+            <td>
+              <span [ngClass]="{'credit': tx.transactionType === 'DEPOSIT', 'debit': tx.transactionType === 'WITHDRAWAL'}">
+                ₹{{ tx.amount }}
+              </span>
+            </td>
+            <td>
+              <span class="status-badge status-{{ getStatusClass(tx.status) }}">
+                {{ tx.status }}
+              </span>
+            </td>
+            <td>{{ tx.description || 'N/A' }}</td>
+            <td>{{ formatDate(tx.createdAt) }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

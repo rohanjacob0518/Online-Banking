@@ -1,0 +1,77 @@
+
+    <div class="dashboard">
+      <div class="dashboard-header">
+        <h1>Admin Dashboard</h1>
+        <p>Overview of banking operations</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">👥</div>
+          <div class="stat-info">
+            <h3>{{ totalCustomers }}</h3>
+            <p>Total Customers</p>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">🏦</div>
+          <div class="stat-info">
+            <h3>{{ totalAccounts }}</h3>
+            <p>Total Accounts</p>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">💰</div>
+          <div class="stat-info">
+            <h3>{{ totalBalance | currency:'INR':'symbol':'1.0-0' }}</h3>
+            <p>Total Balance</p>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">📊</div>
+          <div class="stat-info">
+            <h3>{{ totalTransactions }}</h3>
+            <p>Total Transactions</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="quick-actions">
+        <h2>Quick Actions</h2>
+        <div class="action-grid">
+          <a routerLink="/admin/manage-customers" class="action-card">
+            <div class="action-icon">👥</div>
+            <h3>Manage Customers</h3>
+            <p>View, edit, or remove customer accounts</p>
+          </a>
+
+          <a routerLink="/admin/add-customer" class="action-card">
+            <div class="action-icon">👤</div>
+            <h3>Add Customer</h3>
+            <p>Create new customer accounts</p>
+          </a>
+
+          <a routerLink="/admin/employee-register" class="action-card">
+            <div class="action-icon">👨‍💼</div>
+            <h3>Register Employee</h3>
+            <p>Create new employee accounts</p>
+          </a>
+
+          <a routerLink="/admin/transactions" class="action-card">
+            <div class="action-icon">💳</div>
+            <h3>View Transactions</h3>
+            <p>Monitor all banking transactions</p>
+          </a>
+
+          <a routerLink="/admin/audit-logs" class="action-card">
+            <div class="action-icon">📋</div>
+            <h3>Audit Logs</h3>
+            <p>Review system activity logs</p>
+          </a>
+        </div>
+      </div>
+    </div>
+  

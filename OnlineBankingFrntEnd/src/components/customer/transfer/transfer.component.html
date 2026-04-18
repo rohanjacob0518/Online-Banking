@@ -1,0 +1,169 @@
+<div class="transfer-page">
+  <div class="page-header">
+    <h1>Transfer Money</h1>
+    <p>Send money to another account</p>
+  </div>
+
+  <!-- Success Message -->
+  <div *ngIf="successMessage" class="success-message">
+    <span class="success-icon">✅</span>
+    {{ successMessage }}
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="errorMessage" class="error-message">
+    <span class="error-icon">❌</span>
+    {{ errorMessage }}
+  </div>
+
+  <!-- Transfer Form -->
+  <div class="transfer-form-container">
+    <form (ngSubmit)="onSubmit()" #transferFormRef="ngForm" class="transfer-form">
+      <div class="form-section">
+        <h2>Account Selection</h2>
+        
+        <div class="form-group">
+          <label for="fromAccount">From Account *</label>
+          
+          <!-- Loading State -->
+          <div *ngIf="isLoadingAccounts" class="loading-accounts">
+            <div class="spinner-small"></div>
+            <span>Loading your accounts...</span>
+          </div>
+          
+          <!-- Account Dropdown -->
+          <div class="account-dropdown-container" *ngIf="!isLoadingAccounts && customerAccounts.length > 0">
+            <select 
+              id="fromAccount" 
+              name="fromAccount"
+              [(ngModel)]="transferForm.fromAccount"
+              required
+              #fromAccountSelect="ngModel"
+              [class.error]="fromAccountSelect.invalid && (transferFormRef.submitted)"
+            >
+              <option value="">Choose your account</option>
+              <option *ngFor="let account of customerAccounts" [value]="account.accountNumber">
+                {{ getAccountDisplayName(account) }}
+              </option>
+            </select>
+            <div class="account-count">
+              {{ customerAccounts.length }} account{{ customerAccounts.length > 1 ? 's' : '' }} available
+            </div>
+            
+            <!-- Error message moved inside the conditional block -->
+            <div *ngIf="fromAccountSelect.invalid && (transferFormRef.submitted)" class="error-message">
+              Please select a source account
+            </div>
+          </div>
+          
+          <!-- No Accounts Message -->
+          <div *ngIf="!isLoadingAccounts && customerAccounts.length === 0" class="no-accounts-message">
+            <span class="warning-icon">⚠️</span>
+            No active accounts found. Please contact customer service to open an account.
+          </div>
+          
+          <small class="help-text">Select the account you want to transfer money from</small>
+        </div>
+
+        <!-- Selected Account Info -->
+        <div *ngIf="getSelectedAccount()" class="selected-account-info">
+          <h3>Source Account Details</h3>
+          <div class="account-details">
+            <div class="detail-row">
+              <span class="label">Account Type:</span>
+              <span class="value">{{ getSelectedAccount()?.accountType }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="label">Account Number:</span>
+              <span class="value">{{ formatAccountNumber(getSelectedAccount()?.accountNumber || '') }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="label">Available Balance:</span>
+              <span class="value balance">{{ getSelectedAccount()?.balance | currency:'INR':'symbol':'1.2-2' }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="label">Status:</span>
+              <span class="value status" [class]="'status-' + getSelectedAccount()?.status?.toLowerCase()">
+                {{ getSelectedAccount()?.status }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h2>Transfer Details</h2>
+        
+        <div class="form-group">
+          <label for="toAccount">To Account Number *</label>
+          <input 
+            type="text" 
+            id="toAccount" 
+            name="toAccount"
+            [(ngModel)]="transferForm.toAccount"
+            required
+            maxlength="12"
+            pattern="^[0-9]{12}$"
+            placeholder="Enter 12-digit account number"
+            #toAccountInput="ngModel"
+            [class.error]="(transferFormRef.submitted)"
+          >
+          <div *ngIf="(transferFormRef.submitted)" class="error-message">
+            <!-- <span *ngIf="toAccountInput.errors?.['required']">Destination account number is required</span> -->
+            <span *ngIf="toAccountInput.errors?.['pattern']">Account number must be exactly 12 digits</span>
+          </div>
+          <small class="help-text">Enter the 12-digit account number of the recipient</small>
+        </div>
+
+        <div class="form-group">
+          <label for="amount">Amount to Transfer *</label>
+          <div class="amount-input-container">
+            <span class="currency-symbol">₹</span>
+            <input 
+              type="number" 
+              id="amount" 
+              name="amount"
+              [(ngModel)]="transferForm.amount"
+              required
+              min="0.01"
+              max="50000"
+              step="0.01"
+              #amountInput="ngModel"
+              [class.error]="(transferFormRef.submitted)"
+              placeholder="0.00"
+            >
+          </div>
+          <div *ngIf="(transferFormRef.submitted)" class="error-message">
+            <!-- <span *ngIf="amountInput.errors?.['required']">Amount is required</span> -->
+            <span *ngIf="amountInput.errors?.['min']">Amount must be at least ₹0.01</span>
+            <span *ngIf="amountInput.errors?.['max']">Amount cannot exceed ₹50,000</span>
+          </div>
+          <small class="help-text">Maximum transfer amount: ₹50,000</small>
+        </div>
+
+        <div class="form-group">
+          <label for="description">Description (Optional)</label>
+          <input 
+            type="text" 
+            id="description" 
+            name="description"
+            [(ngModel)]="transferForm.description"
+            placeholder="e.g., Rent payment, Gift money, etc."
+            maxlength="200"
+          >
+          <small class="help-text">Add a note to help you remember this transaction</small>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" routerLink="/customer/dashboard" class="btn-secondary">
+          Cancel
+        </button>
+        <button type="submit" [disabled]="transferFormRef.invalid || isLoading" class="btn-primary">
+          <span *ngIf="isLoading" class="spinner"></span>
+          {{ isLoading ? 'Processing...' : 'Transfer Money' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,56 @@
+    <div class="login-container">
+      <div class="login-card">
+        <div class="login-header">
+          <h1>OnlineBanking</h1>
+          <p>Please sign in to your account</p>
+        </div>
+        
+        <form (ngSubmit)="onSubmit()" #loginForm="ngForm">
+          <div class="form-group">
+            <label for="username">Username</label>
+            <input 
+              type="text" 
+              id="username" 
+              name="username"
+              [(ngModel)]="credentials.username"
+              required
+              #username="ngModel"
+              [class.error]="username.invalid && username.touched"
+            >
+            <div *ngIf="username.invalid && username.touched" class="error-message">
+              Username is required
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input 
+              type="password" 
+              id="password" 
+              name="password"
+              [(ngModel)]="credentials.password"
+              required
+              #password="ngModel"
+              [class.error]="password.invalid && password.touched"
+            >
+            <div *ngIf="password.invalid && password.touched" class="error-message">
+              Password is required
+            </div>
+          </div>
+
+          <div *ngIf="errorMessage" class="error-message">
+            {{ errorMessage }}
+          </div>
+
+          <button type="submit" [disabled]="loginForm.invalid || isLoading" class="login-btn">
+            {{ isLoading ? 'Signing in...' : 'Sign In' }}
+          </button>
+        </form>
+
+        <div class="demo-credentials">
+          <h3>Demo Credentials:</h3>
+          <p><strong>Admin:</strong> admin / password</p>
+        </div>
+      </div>
+    </div>
+  

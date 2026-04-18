@@ -1,0 +1,81 @@
+<div class="transactions-page">
+  <h2>All Transactions</h2>
+
+  <!-- Filters -->
+  <div class="filters">
+    <label>Type:
+      <select [(ngModel)]="typeFilter" (change)="applyFilters()">
+        <option value="">All</option>
+        <option *ngFor="let t of ['DEPOSIT','WITHDRAWAL','TRANSFER']" [value]="t">{{ t }}</option>
+      </select>
+    </label>
+
+    <label>Status:
+      <select [(ngModel)]="statusFilter" (change)="applyFilters()">
+        <option value="">All</option>
+        <option *ngFor="let s of ['PENDING','COMPLETED','FAILED']" [value]="s">{{ s }}</option>
+      </select>
+    </label>
+
+    <label>Date:
+      <input type="date" [(ngModel)]="dateFilter" (change)="applyFilters()" />
+    </label>
+
+    <label>Account Number:
+      <input type="text" [(ngModel)]="searchAccount" (input)="applyFilters()" placeholder="Search by account number" />
+    </label>
+
+    <label>Amount:
+      <input type="number" [(ngModel)]="amountFilter" (keyup.enter)="searchByAmount()" placeholder="Enter amount and press Enter" />
+    </label>
+
+    <!-- Reset button isolated -->
+    <div class="reset-btn">
+      <button (click)="resetFilters()">Reset</button>
+    </div>
+  </div>
+
+  
+  <table class="transactions-table" *ngIf="filtered.length > 0; else empty">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>From Account</th>
+        <th>To Account</th>
+        <th>Amount</th>
+        <th>Type</th>
+        <th>Status</th>
+        <th>Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let tx of filtered">
+        <td>{{ tx.transactionId }}</td>
+        <td>
+          <!-- <span class="account-number"> -->
+            {{ getFromAccountNumber(tx) }}
+          <!-- </span> -->
+          <div *ngIf="!tx.fromAccount?.accountNumber" class="account-note">
+            <small>Account ID: {{ tx.fromAccount?.accountId || 'N/A' }}</small>
+          </div>
+        </td>
+        <td>
+          <!-- <span class="account-number"> -->
+            {{ getToAccountNumber(tx) }}
+          <!-- </span> -->
+          <div *ngIf="!tx.toAccount?.accountNumber" class="account-note">
+            <small>Account ID: {{ tx.toAccount?.accountId || 'N/A' }}</small>
+          </div>
+        </td>
+        <td>₹{{ tx.amount }}</td>
+        <td>{{ tx.transactionType }}</td>
+        <td>{{ tx.status }}</td>
+        <td>{{ formatDate(tx.createdAt) }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <ng-template #empty>
+    <p class="empty">No transactions found.</p>
+  </ng-template>
+</div>

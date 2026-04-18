@@ -1,0 +1,41 @@
+<!-- src/shared/sidebar/sidebar.component.html -->
+<aside class="sidebar" *ngIf="currentUser">
+  <div class="sidebar-header">
+    <h3>{{ getDashboardTitle() }}</h3>
+  </div>
+
+  <nav class="sidebar-nav">
+    <!-- Admin Navigation -->
+    <div *ngIf="hasRole('ADMIN')">
+      <a routerLink="/admin/dashboard" routerLinkActive="active">Dashboard</a>
+      <a routerLink="/admin/manage-customers" routerLinkActive="active">Manage Customers</a>
+      <a routerLink="/admin/add-customer" routerLinkActive="active">Add Customer</a>
+      <a routerLink="/admin/employee-register" routerLinkActive="active">Register Employee</a>
+      <a routerLink="/admin/transactions" routerLinkActive="active">Transactions</a>
+      <a routerLink="/admin/audit-logs" routerLinkActive="active">Audit Logs</a>
+    </div>
+
+    <!-- Employee Navigation -->
+    <div *ngIf="hasRole('EMPLOYEE')">
+      <a routerLink="/employee/dashboard" routerLinkActive="active">Dashboard</a>
+      <a routerLink="/employee/customers" routerLinkActive="active">Customers</a>
+      <a routerLink="/employee/add-customer" routerLinkActive="active">Add Customer</a>
+      <a routerLink="/employee/accounts" routerLinkActive="active">View Accounts</a>
+      <a routerLink="/employee/create-account" routerLinkActive="active">Create Account</a>
+      <a routerLink="/employee/transactions" routerLinkActive="active">Transactions</a>
+    </div>
+
+
+    <!-- Customer Navigation -->
+    <div *ngIf="hasRole('CUSTOMER')">
+      <a routerLink="/customer/dashboard" routerLinkActive="active">Dashboard</a>
+      <a routerLink="/customer/accounts" routerLinkActive="active">My Accounts</a>
+      <a routerLink="/customer/transactions" routerLinkActive="active">My Transactions</a>
+      <a routerLink="/customer/transfer" routerLinkActive="active">Transfer Money</a>
+      <a routerLink="/customer/deposit" routerLinkActive="active">Deposit</a>
+      <a routerLink="/customer/profile" routerLinkActive="active">Profile</a>
+      <a routerLink="/customer/change-password" routerLinkActive="active">Change Password</a>
+      <!-- <a routerLink="/customer/notifications" routerLinkActive="active">Notifications</a> -->
+    </div>
+  </nav>
+</aside>

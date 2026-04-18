@@ -1,0 +1,458 @@
+.employee-create-account {
+  padding: 20px;
+  background: #f8fafc;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.header-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.employee-create-account h2 {
+  margin: 0;
+  color: #1e293b;
+  font-size: 1.6rem;
+  font-weight: 600;
+  border-left: 6px solid #3b82f6;
+  padding-left: 12px;
+}
+
+.btn-view-accounts {
+  background: #10b981;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-view-accounts:hover {
+  background: #059669;
+  transform: translateY(-1px);
+}
+
+/* === Alerts === */
+.alert {
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.alert-success {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #16a34a;
+}
+
+.alert-danger {
+  background: #fdf2f2;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+}
+
+/* === Create Account Section === */
+.create-account-section {
+  margin: 20px 0;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  overflow: hidden;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  background: linear-gradient(to right, #2563eb, #3b82f6);
+  color: white;
+}
+
+.section-header h3 {
+  margin: 0;
+  color: white;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.btn-toggle-form {
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.btn-toggle-form:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-1px);
+}
+
+/* === Create Form === */
+.create-form {
+  padding: 24px;
+}
+
+.account-form {
+  display: grid;
+  gap: 20px;
+}
+
+/* === Form Controls === */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: #374151;
+  font-size: 14px;
+}
+
+.form-label i {
+  margin-right: 8px;
+  color: #6b7280;
+}
+
+/* Loading indicator and customer count styles */
+.loading-indicator {
+  margin-left: 8px;
+  font-size: 12px;
+  color: #6b7280;
+  font-weight: normal;
+}
+
+.loading-indicator i {
+  margin-right: 4px;
+  color: #3b82f6;
+}
+
+.customer-count {
+  margin-left: 8px;
+  font-size: 12px;
+  color: #6b7280;
+  font-weight: normal;
+}
+
+/* === Minimum Balance Information === */
+.minimum-balance-info {
+  margin: 12px 0 16px 0;
+}
+
+.balance-card {
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.balance-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* Account type specific colors */
+.balance-savings {
+  border-color: #10b981;
+  background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+}
+
+.balance-current {
+  border-color: #3b82f6;
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+}
+
+.balance-fixed_deposit {
+  border-color: #f59e0b;
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+}
+
+.balance-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: #374151;
+  font-size: 14px;
+}
+
+.balance-header i {
+  color: #6b7280;
+  font-size: 16px;
+}
+
+.balance-amount {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.balance-amount .currency {
+  font-size: 18px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.balance-amount .amount {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.balance-savings .balance-amount .amount {
+  color: #059669;
+}
+
+.balance-current .balance-amount .amount {
+  color: #2563eb;
+}
+
+.balance-fixed_deposit .balance-amount .amount {
+  color: #d97706;
+}
+
+.balance-description {
+  font-size: 12px;
+  color: #6b7280;
+  font-style: italic;
+}
+
+/* Placeholder when no account type selected */
+.account-type-placeholder {
+  margin: 12px 0 16px 0;
+}
+
+.placeholder-card {
+  background: #f9fafb;
+  border: 2px dashed #d1d5db;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.placeholder-card i {
+  margin-right: 8px;
+  color: #9ca3af;
+}
+
+.form-control {
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: border-color 0.2s;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.form-control.is-invalid {
+  border-color: #ef4444;
+}
+
+.form-control.is-valid {
+  border-color: #10b981;
+}
+
+.invalid-feedback {
+  color: #ef4444;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.form-text {
+  color: #6b7280;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.input-group {
+  display: flex;
+  align-items: center;
+}
+
+.input-group-text {
+  background: #f3f4f6;
+  border: 1px solid #cbd5e1;
+  border-right: none;
+  padding: 12px;
+  border-radius: 8px 0 0 8px;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.input-group .form-control {
+  border-radius: 0 8px 8px 0;
+  border-left: none;
+}
+
+.form-actions {
+  margin-top: 20px;
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.btn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-primary {
+  background: #3b82f6;
+  color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #2563eb;
+}
+
+.btn-primary:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: #6b7280;
+  color: white;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #4b5563;
+}
+
+.btn-secondary:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
+
+/* === Instructions Section === */
+.instructions-section {
+  margin-top: 24px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  padding: 24px;
+}
+
+.instructions-section h3 {
+  margin: 0 0 20px 0;
+  color: #1e293b;
+  font-size: 1.2rem;
+  font-weight: 600;
+  border-bottom: 2px solid #f0f0f0;
+  padding-bottom: 8px;
+}
+
+.instructions-content {
+  display: grid;
+  gap: 16px;
+}
+
+.instruction-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  background-color: #f9fafb;
+  border-radius: 8px;
+  border-left: 4px solid #3b82f6;
+}
+
+.instruction-item i {
+  color: #3b82f6;
+  font-size: 18px;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.instruction-item div {
+  color: #374151;
+  line-height: 1.6;
+}
+
+.instruction-item strong {
+  color: #1e293b;
+}
+
+/* === Responsive Design === */
+@media (max-width: 768px) {
+  .employee-create-account {
+    padding: 16px;
+  }
+  
+  .header-section {
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+  }
+  
+  .section-header {
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+  }
+  
+  .create-form {
+    padding: 20px;
+  }
+  
+  .form-actions {
+    flex-direction: column;
+  }
+  
+  .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .instructions-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .employee-create-account h2 {
+    font-size: 1.4rem;
+  }
+  
+  .create-form {
+    padding: 16px;
+  }
+  
+  .form-control {
+    padding: 10px;
+  }
+}

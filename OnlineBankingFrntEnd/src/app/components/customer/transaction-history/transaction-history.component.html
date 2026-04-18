@@ -1,0 +1,89 @@
+<div class="transaction-history-container">
+  <div class="header-section">
+    <h2 class="page-title">
+      <i class="fas fa-history"></i>
+      Transaction History
+    </h2>
+    <p class="page-description">
+      View your complete transaction history with masked account numbers for security.
+    </p>
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="errorMessage" class="alert alert-danger">
+    <i class="fas fa-exclamation-triangle"></i>
+    {{ errorMessage }}
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading-state">
+    <div class="spinner"></div>
+    <p>Loading transaction history...</p>
+  </div>
+
+  <!-- No Transactions Message -->
+  <div *ngIf="!isLoading && transactions.length === 0" class="no-transactions">
+    <div class="no-transactions-icon">📊</div>
+    <h3>No Transactions Found</h3>
+    <p>No transactions found for your account. Check back later for new transactions.</p>
+  </div>
+
+  <!-- Transactions Table -->
+  <div *ngIf="!isLoading && transactions.length > 0" class="transactions-container">
+    <div class="transactions-header">
+      <h3>Transaction Details</h3>
+      <div class="transaction-count">
+        Showing {{ transactions.length }} transaction{{ transactions.length > 1 ? 's' : '' }}
+      </div>
+      <div class="security-note">
+        <i class="fas fa-shield-alt"></i>
+        Account numbers are masked for security. Hover over to see full numbers.
+      </div>
+    </div>
+    
+    <div class="table-wrapper">
+      <table class="transactions-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Type</th>
+            <th>From Account</th>
+            <th>To Account</th>
+            <th>Amount</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let transaction of transactions" class="transaction-row">
+            <td class="transaction-date">
+              {{ formatDate(transaction.createdAt) }}
+            </td>
+            <td class="transaction-type">
+              <span class="type-badge type-{{ transaction.transactionType.toLowerCase() }}">
+                {{ getTransactionTypeLabel(transaction.transactionType) }}
+              </span>
+            </td>
+            <td class="from-account">
+              <span class="account-number" [title]="getFromAccountNumber(transaction)">
+                {{ getMaskedFromAccountNumber(transaction) }}
+              </span>
+            </td>
+            <td class="to-account">
+              <span class="account-number" [title]="getToAccountNumber(transaction)">
+                {{ getMaskedToAccountNumber(transaction) }}
+              </span>
+            </td>
+            <td class="amount">
+              <span class="amount-value" [class]="getAmountClass(transaction)">
+                {{ getAmountDisplay(transaction) }}
+              </span>
+            </td>
+            <td class="description">
+              {{ transaction.description || 'No description' }}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

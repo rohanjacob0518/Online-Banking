@@ -1,0 +1,218 @@
+<div class="employee-add-customer-page">
+  <div class="header-section">
+    <h2>Add New Customer</h2>
+    <p class="subtitle">Create a new customer account with user credentials</p>
+    <button class="btn-back" (click)="goToEmployeeCustomers()">
+      ← Back to Employee Customers
+    </button>
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Success Message -->
+  <div *ngIf="successMessage" class="success-message">
+    {{ successMessage }}
+  </div>
+
+  <!-- Loading Spinner -->
+  <div *ngIf="isLoading" class="loading-spinner">
+    Creating customer account...
+  </div>
+
+  <!-- Customer Registration Form -->
+  <div class="registration-form" *ngIf="!isLoading">
+    <form (ngSubmit)="addCustomer()" #customerForm="ngForm">
+      
+      <!-- Account Information -->
+      <div class="form-section">
+        <h3>Account Information</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="username">Username *</label>
+            <input 
+              id="username" 
+              name="username"
+              [(ngModel)]="newCustomer.username" 
+              placeholder="Enter username" 
+              required 
+              class="form-control"
+            />
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="password">Password *</label>
+            <input 
+              id="password" 
+              name="password"
+              type="password" 
+              [(ngModel)]="newCustomer.password" 
+              placeholder="Enter password" 
+              required 
+              class="form-control"
+            />
+            <small class="help-text">Must be at least 8 characters with one number and one special character</small>
+          </div>
+          <div class="form-group">
+            <label for="confirmPassword">Confirm Password *</label>
+            <input 
+              id="confirmPassword" 
+              name="confirmPassword"
+              type="password" 
+              [(ngModel)]="newCustomer.confirmPassword" 
+              placeholder="Confirm password" 
+              required 
+              class="form-control"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Personal Information -->
+      <div class="form-section">
+        <h3>Personal Information</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="firstName">First Name *</label>
+            <input 
+              id="firstName" 
+              name="firstName"
+              [(ngModel)]="newCustomer.firstName" 
+              placeholder="Enter first name" 
+              required 
+              class="form-control"
+            />
+          </div>
+          <div class="form-group">
+            <label for="lastName">Last Name *</label>
+            <input 
+              id="lastName" 
+              name="lastName"
+              [(ngModel)]="newCustomer.lastName" 
+              placeholder="Enter last name" 
+              required 
+              class="form-control"
+            />
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email *</label>
+            <input 
+              id="email" 
+              name="email"
+              type="email" 
+              [(ngModel)]="newCustomer.email" 
+              placeholder="Enter email address" 
+              required 
+              class="form-control"
+            />
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone *</label>
+            <input 
+              id="phone" 
+              name="phone"
+              [(ngModel)]="newCustomer.phone" 
+              placeholder="e.g., 9876543210" 
+              required 
+              class="form-control"
+            />
+            <small class="help-text">Format: 9876543210 (10 digits)</small>
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="ssn">SSN *</label>
+            <input 
+              id="ssn" 
+              name="ssn"
+              [(ngModel)]="newCustomer.ssn" 
+              placeholder="Enter SSN (12 digits)" 
+              required 
+              class="form-control"
+            />
+            <small class="help-text">Must be exactly 12 digits</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Address Information -->
+      <div class="form-section">
+        <h3>Address Information</h3>
+        <div class="form-row">
+          <div class="form-group full-width">
+            <label for="address">Street Address *</label>
+            <input 
+              id="address" 
+              name="address"
+              [(ngModel)]="newCustomer.address" 
+              placeholder="Enter street address" 
+              required 
+              class="form-control"
+            />
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="city">City *</label>
+            <input 
+              id="city" 
+              name="city"
+              [(ngModel)]="newCustomer.city" 
+              placeholder="Enter city" 
+              required 
+              class="form-control"
+            />
+          </div>
+          <div class="form-group">
+            <label for="state">State *</label>
+            <input 
+              id="state" 
+              name="state"
+              [(ngModel)]="newCustomer.state" 
+              placeholder="e.g., Maharashtra" 
+              required 
+              class="form-control"
+            />
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="postalCode">Postal Code *</label>
+            <input 
+              id="postalCode" 
+              name="postalCode"
+              [(ngModel)]="newCustomer.postalCode" 
+              placeholder="Enter postal code (6 digits)" 
+              required 
+              class="form-control"
+            />
+            <small class="help-text">Must be exactly 6 digits</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form Actions -->
+      <div class="form-actions">
+        <button type="submit" class="btn-add" [disabled]="isLoading">
+          {{ isLoading ? 'Creating Account...' : 'Add Customer' }}
+        </button>
+        <button type="button" class="btn-clear" (click)="clearForm()">
+          Clear Form
+        </button>
+        <button type="button" class="btn-cancel" (click)="goToEmployeeCustomers()">
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

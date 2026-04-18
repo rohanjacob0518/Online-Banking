@@ -1,0 +1,60 @@
+
+    <div class="dashboard">
+      <div class="dashboard-header">
+        <h1>Welcome back, {{ currentUserName }}!</h1>
+        <p>Here's your account overview</p>
+      </div>
+
+      <div class="account-summary">
+        <h2>Account Summary</h2>
+        <div class="accounts-grid" *ngIf="accounts.length > 0; else noAccounts">
+          <div class="account-card" *ngFor="let account of accounts">
+            <div class="account-header">
+              <h3>{{ account.accountType }} Account</h3>
+              <span class="account-number" [title]="'Full Account Number: ' + account.accountNumber">
+                {{ formatAccountNumber(account.accountNumber) }}
+              </span>
+            </div>
+            <div class="account-balance">
+              <span class="balance-label">Available Balance</span>
+              <span class="balance-amount" [class.negative]="account.balance < 0">
+                {{ account.balance | currency:'INR':'symbol':'1.2-2' }}
+              </span>
+              <small class="balance-note">Last updated: {{ formatDate(account.openingDate) }}</small>
+            </div>
+            <div class="account-status" [class]="'status-' + account.status.toLowerCase()">
+              {{ account.status }}
+            </div>
+          </div>
+        </div>
+        
+        <ng-template #noAccounts>
+          <p class="no-data">No accounts found. Please contact customer service.</p>
+        </ng-template>
+      </div>
+
+      
+      <div class="quick-actions">
+        <h2>Quick Actions</h2>
+        <div class="actions-grid">
+          <a routerLink="/customer/deposit" class="action-btn">
+            <span class="action-icon">💰</span>
+            Deposit Money
+          </a>
+          <a routerLink="/customer/transfer" class="action-btn">
+            <span class="action-icon">💸</span>
+            Transfer Money
+          </a>
+          <a routerLink="/customer/accounts" class="action-btn">
+            <span class="action-icon">🏦</span>
+            View All Accounts
+          </a>
+          <a routerLink="/customer/transactions" class="action-btn">
+            <span class="action-icon">📊</span>
+            Transaction History
+          </a>
+        </div>
+      </div>
+    </div>
+  
+

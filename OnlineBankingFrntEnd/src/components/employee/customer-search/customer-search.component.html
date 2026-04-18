@@ -1,0 +1,153 @@
+<div class="customer-search-page">
+  <div class="header-section">
+    <h2>Customer Search</h2>
+    <p class="subtitle">Search and filter customers by various criteria</p>
+  </div>
+
+  <!-- Search Filters -->
+  <div class="search-filters">
+    <div class="filters-row">
+      <div class="filter-group">
+        <label for="nameFilter">Name</label>
+        <input 
+          id="nameFilter"
+          type="text" 
+          [(ngModel)]="searchFilters.name" 
+          placeholder="Search by first or last name"
+          class="form-control"
+        />
+      </div>
+
+      <div class="filter-group">
+        <label for="ssnFilter">SSN</label>
+        <input 
+          id="ssnFilter"
+          type="text" 
+          [(ngModel)]="searchFilters.ssn" 
+          placeholder="Search by SSN"
+          class="form-control"
+        />
+      </div>
+
+      <div class="filter-group">
+        <label for="statusFilter">Status</label>
+        <select 
+          id="statusFilter"
+          [(ngModel)]="searchFilters.status" 
+          class="form-control"
+        >
+          <option *ngFor="let option of statusOptions" [value]="option.value">
+            {{ option.label }}
+          </option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="cityFilter">City</label>
+        <input 
+          id="cityFilter"
+          type="text" 
+          [(ngModel)]="searchFilters.city" 
+          placeholder="Search by city"
+          class="form-control"
+        />
+      </div>
+    </div>
+
+    <div class="filter-actions">
+      <button 
+        type="button" 
+        class="btn-search" 
+        (click)="searchCustomers()"
+        [disabled]="isLoading"
+      >
+        {{ isLoading ? 'Searching...' : 'Search' }}
+      </button>
+      <button 
+        type="button" 
+        class="btn-clear" 
+        (click)="clearFilters()"
+        [disabled]="isLoading"
+      >
+        Clear Filters
+      </button>
+    </div>
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Loading Spinner -->
+  <div *ngIf="isLoading" class="loading-spinner">
+    Searching customers...
+  </div>
+
+  <!-- No Records Found Message -->
+  <div *ngIf="noRecordsFound && !isLoading" class="no-records">
+    <div class="no-records-content">
+      <i class="fas fa-search"></i>
+      <h3>No Records Found</h3>
+      <p>No customers match your search criteria. Try adjusting your filters or search terms.</p>
+    </div>
+  </div>
+
+  <!-- Results Table -->
+  <div *ngIf="filteredCustomers.length > 0 && !isLoading" class="results-section">
+    <div class="results-header">
+      <h3>Search Results ({{ filteredCustomers.length }} customers)</h3>
+    </div>
+
+    <div class="table-container">
+      <table class="customers-table">
+        <thead>
+          <tr>
+            <th>Customer ID</th>
+            <th>Name</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>SSN</th>
+            <th>City</th>
+            <th>Status</th>
+            <th>Verified</th>
+            <th>Created Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let customer of filteredCustomers">
+            <td>{{ customer.customerId }}</td>
+            <td>{{ customer.user.firstName }} {{ customer.user.lastName }}</td>
+            <td>{{ customer.user.username }}</td>
+            <td>{{ customer.user.email }}</td>
+            <td>{{ customer.user.phone }}</td>
+            <td>{{ customer.ssn }}</td>
+            <td>{{ customer.city }}</td>
+            <td>
+              <span class="status-badge" [class]="getStatusClass(customer.user.isActive)">
+                {{ getStatusText(customer.user.isActive) }}
+              </span>
+            </td>
+            <td>
+              <span class="verification-badge" [class]="customer.isVerified ? 'verified' : 'unverified'">
+                {{ customer.isVerified ? 'Yes' : 'No' }}
+              </span>
+            </td>
+            <td>{{ formatDate(customer.user.createdAt) }}</td>
+            <td class="actions-cell">
+              <button 
+                (click)="viewCustomerAccounts(customer.customerId)"
+                class="btn-view-accounts"
+                title="View customer accounts"
+              >
+                👁️ View Accounts
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,127 @@
+<div class="deposit-page">
+  <div class="page-header">
+    <h1>Deposit Money</h1>
+    <p>Add funds to your account</p>
+  </div>
+
+  <!-- Success Message -->
+  <div *ngIf="successMessage" class="success-message">
+    <span class="success-icon">✅</span>
+    {{ successMessage }}
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="errorMessage" class="error-message">
+    <span class="error-icon">❌</span>
+    {{ errorMessage }}
+  </div>
+
+  <!-- Deposit Form -->
+  <div class="deposit-form-container">
+    <form (ngSubmit)="onSubmit()" #depositFormRef="ngForm" class="deposit-form">
+      <div class="form-section">
+        <h2>Account Selection</h2>
+        
+        <div class="form-group">
+          <label for="accountId">Select Account *</label>
+          <select 
+            id="accountId" 
+            name="accountId"
+            [(ngModel)]="depositForm.accountId"
+            required
+            #accountSelect="ngModel"
+            [class.error]="accountSelect.invalid && (depositFormRef.submitted)"
+          >
+            <option value="">Choose an account</option>
+            <option *ngFor="let account of customerAccounts" [value]="account.accountId">
+              {{ getAccountDisplayName(account) }} - Balance: {{ account.balance | currency:'INR':'symbol':'1.2-2' }}
+            </option>
+          </select>
+          <div *ngIf="accountSelect.invalid && (depositFormRef.submitted)" class="error-message">
+            Please select an account
+          </div>
+        </div>
+
+        <!-- Selected Account Info -->
+        <div *ngIf="getSelectedAccount()" class="selected-account-info">
+          <h3>Account Details</h3>
+          <div class="account-details">
+            <div class="detail-row">
+              <span class="label">Account Type:</span>
+              <span class="value">{{ getSelectedAccount()?.accountType }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="label">Account Number:</span>
+              <span class="value">{{ getSelectedAccount()?.accountNumber }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="label">Current Balance:</span>
+              <span class="value balance">{{ getSelectedAccount()?.balance | currency:'INR':'symbol':'1.2-2' }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="label">Status:</span>
+              <span class="value status" [class]="'status-' + getSelectedAccount()?.status?.toLowerCase()">
+                {{ getSelectedAccount()?.status }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h2>Deposit Details</h2>
+        
+        <div class="form-group">
+          <label for="amount">Amount to Deposit *</label>
+          <div class="amount-input-container">
+            <span class="currency-symbol">₹</span>
+            <input 
+              type="number" 
+              id="amount" 
+              name="amount"
+              [(ngModel)]="depositForm.amount"
+              required
+              min="0.01"
+              max="1000000"
+              step="0.01"
+              #amountInput="ngModel"
+              [class.error]="(depositFormRef.submitted)"
+              placeholder="0.00"
+            >
+          </div>
+          <div *ngIf="(depositFormRef.submitted)" class="error-message">
+            <!-- <span *ngIf="amountInput.errors?.['required']">Amount is required</span> -->
+            <span *ngIf="amountInput.errors?.['min']">Amount must be at least ₹0.01</span>
+            <span *ngIf="amountInput.errors?.['max']">Amount cannot exceed ₹1,000,000</span>
+          </div>
+          <small class="help-text">Maximum deposit amount: ₹1,000,000</small>
+        </div>
+
+        <div class="form-group">
+          <label for="description">Description (Optional)</label>
+          <input 
+            type="text" 
+            id="description" 
+            name="description"
+            [(ngModel)]="depositForm.description"
+            placeholder="e.g., Salary deposit, Gift money, etc."
+            maxlength="200"
+          >
+          <small class="help-text">Add a note to help you remember this transaction</small>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" routerLink="/customer/dashboard" class="btn-secondary">
+          Cancel
+        </button>
+        <button type="submit" [disabled]="depositFormRef.invalid || isLoading" class="btn-primary">
+          <span *ngIf="isLoading" class="spinner"></span>
+          {{ isLoading ? 'Processing...' : 'Deposit Money' }}
+        </button>
+      </div>
+    </form>
+  </div>
+
+  
+</div>

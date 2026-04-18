@@ -1,0 +1,144 @@
+<div class="employee-register-page">
+  <div class="header-section">
+    <h2>Register New Employee</h2>
+    <p class="subtitle">Create a new employee account with user credentials</p>
+    <button class="btn-back" (click)="goToAdminDashboard()">
+      ← Back to Admin Dashboard
+    </button>
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Success Message -->
+  <div *ngIf="successMessage" class="success-message">
+    {{ successMessage }}
+  </div>
+
+  <!-- Loading Spinner -->
+  <div *ngIf="isLoading" class="loading-spinner">
+    Creating employee account...
+  </div>
+
+  <!-- Employee Registration Form -->
+  <div class="registration-form" *ngIf="!isLoading">
+    <form (ngSubmit)="registerEmployee()" #employeeForm="ngForm">
+      
+      <!-- Account Information -->
+      <div class="form-section">
+        <h3>Account Information</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="username">Username *</label>
+            <input 
+              id="username" 
+              name="username"
+              [(ngModel)]="newEmployee.username" 
+              placeholder="Enter username" 
+              required 
+              class="form-control"
+            />
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="password">Password *</label>
+            <input 
+              id="password" 
+              name="password"
+              type="password" 
+              [(ngModel)]="newEmployee.password" 
+              placeholder="Enter password" 
+              required 
+              class="form-control"
+            />
+            <small class="help-text">Must be at least 8 characters with one number and one special character</small>
+          </div>
+          <div class="form-group">
+            <label for="confirmPassword">Confirm Password *</label>
+            <input 
+              id="confirmPassword" 
+              name="confirmPassword"
+              type="password" 
+              [(ngModel)]="newEmployee.confirmPassword" 
+              placeholder="Confirm password" 
+              required 
+              class="form-control"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Personal Information -->
+      <div class="form-section">
+        <h3>Personal Information</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="firstName">First Name *</label>
+            <input 
+              id="firstName" 
+              name="firstName"
+              [(ngModel)]="newEmployee.firstName" 
+              placeholder="Enter first name" 
+              required 
+              class="form-control"
+            />
+          </div>
+          <div class="form-group">
+            <label for="lastName">Last Name *</label>
+            <input 
+              id="lastName" 
+              name="lastName"
+              [(ngModel)]="newEmployee.lastName" 
+              placeholder="Enter last name" 
+              required 
+              class="form-control"
+            />
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email *</label>
+            <input 
+              id="email" 
+              name="email"
+              type="email" 
+              [(ngModel)]="newEmployee.email" 
+              placeholder="Enter email address" 
+              required 
+              class="form-control"
+            />
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone *</label>
+            <input 
+              id="phone" 
+              name="phone"
+              [(ngModel)]="newEmployee.phone" 
+              placeholder="Enter phone number (10 digits)" 
+              required 
+              class="form-control"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Form Actions -->
+      <div class="form-actions">
+        <button type="submit" class="btn-register" [disabled]="isLoading">
+          {{ isLoading ? 'Creating Account...' : 'Register Employee' }}
+        </button>
+        <button type="button" class="btn-clear" (click)="clearForm()">
+          Clear Form
+        </button>
+        <button type="button" class="btn-cancel" (click)="goToAdminDashboard()">
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

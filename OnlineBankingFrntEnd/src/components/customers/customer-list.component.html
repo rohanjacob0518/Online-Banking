@@ -1,0 +1,102 @@
+
+    <div class="customer-management">
+      <div class="page-header">
+        <h1>Customer Management</h1>
+        <a routerLink="/customers/create" class="btn-primary">Add New Customer</a>
+      </div>
+
+      <div class="search-filters">
+        <div class="search-group">
+          <input 
+            type="text" 
+            placeholder="Search by name, email, city, or state..." 
+            [(ngModel)]="searchTerm"
+            (input)="onSearch()"
+            class="search-input"
+          >
+          <button (click)="onSearch()" class="btn-secondary">Search</button>
+        </div>
+      </div>
+
+      <div class="customers-table">
+        <table *ngIf="filteredCustomers.length > 0; else noCustomers">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Location</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let customer of paginatedCustomers">
+              <td>
+                <div class="customer-name">
+                  <strong>{{ customer.firstName }} {{ customer.lastName }}</strong>
+                  <small>ID: {{ customer.customerId }}</small>
+                </div>
+              </td>
+              <td>{{ customer.email }}</td>
+              <td>{{ customer.phone }}</td>
+              <td>{{ customer.address.city }}, {{ customer.address.state }}</td>
+              <td>
+                <span class="status" [class]="customer.isActive ? 'status-active' : 'status-inactive'">
+                  {{ customer.isActive ? 'Active' : 'Inactive' }}
+                </span>
+              </td>
+              <td>
+                <div class="actions">
+                  <a [routerLink]="['/customers/edit', customer.customerId]" class="btn-edit">Edit</a>
+                  <button (click)="confirmDelete(customer)" class="btn-delete">Delete</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <ng-template #noCustomers>
+          <div class="no-data">
+            <p>No customers found.</p>
+          </div>
+        </ng-template>
+
+        <div class="pagination" *ngIf="filteredCustomers.length > pageSize">
+          <button 
+            (click)="previousPage()" 
+            [disabled]="currentPage === 1"
+            class="btn-pagination"
+          >
+            Previous
+          </button>
+          
+          <span class="page-info">
+            Page {{ currentPage }} of {{ totalPages }}
+            ({{ filteredCustomers.length }} customers)
+          </span>
+          
+          <button 
+            (click)="nextPage()" 
+            [disabled]="currentPage === totalPages"
+            class="btn-pagination"
+          >
+            Next
+          </button>
+        </div>
+      </div>
+
+      <!-- Delete Confirmation Modal -->
+      <div class="modal-overlay" *ngIf="showDeleteModal" (click)="closeDeleteModal()">
+        <div class="modal" (click)="$event.stopPropagation()">
+          <h3>Confirm Delete</h3>
+          <p>Are you sure you want to delete customer <strong>{{ customerToDelete?.firstName }} {{ customerToDelete?.lastName }}</strong>?</p>
+          <p class="warning">This action cannot be undone.</p>
+          <div class="modal-actions">
+            <button (click)="closeDeleteModal()" class="btn-secondary">Cancel</button>
+            <button (click)="deleteCustomer()" class="btn-danger">Delete</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  

@@ -1,0 +1,51 @@
+<div class="profile-container">
+  <div class="card">
+    <h2>Profile Information</h2>
+    
+    <!-- Loading State -->
+    <div *ngIf="isLoading" class="loading">
+      <p>Loading profile...</p>
+    </div>
+
+    <!-- Error Message -->
+    <div *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </div>
+
+    <!-- Profile Display -->
+    <div *ngIf="currentUser && !isLoading" class="profile-display">
+      
+      <!-- Personal Information Section -->
+      <div class="form-section">
+        <h3>Personal Information</h3>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="firstName">First Name</label>
+            <div class="readonly-field">{{ currentUser.firstName }}</div>
+          </div>
+
+          <div class="form-group">
+            <label for="lastName">Last Name</label>
+            <div class="readonly-field">{{ currentUser.lastName }}</div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email</label>
+            <div class="readonly-field">{{ currentUser.email }}</div>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone</label>
+            <div class="readonly-field">{{ currentUser.phone }}</div>
+          </div>
+        </div>
+      </div>
+    <!-- No Profile Data -->
+    <div *ngIf="!currentUser && !isLoading" class="no-profile">
+      <p>No profile data available. Please log in again.</p>
+    </div>
+  </div>
+</div>

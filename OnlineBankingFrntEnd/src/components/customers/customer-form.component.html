@@ -1,0 +1,471 @@
+    <div class="customer-form">
+      <div class="page-header">
+        <h1>{{ isRegistrationMode ? 'Customer Registration' : (isEditMode ? 'Edit Customer' : 'Add New Customer') }}</h1>
+        <button (click)="goBack()" class="btn-secondary">
+          {{ isRegistrationMode ? 'Back to Login' : 'Back to List' }}
+        </button>
+      </div>
+
+      <!-- Success Message -->
+      <div *ngIf="successMessage" class="success-message">
+        {{ successMessage }}
+      </div>
+
+      <!-- Error Message -->
+      <div *ngIf="errorMessage" class="error-message">
+        {{ errorMessage }}
+      </div>
+
+      <!-- Registration Form -->
+      <form *ngIf="isRegistrationMode" (ngSubmit)="onSubmit()" #registrationForm="ngForm" class="form-container">
+        <div class="form-section">
+          <h2>Account Information</h2>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="username">Username *</label>
+              <input 
+                type="text" 
+                id="username" 
+                name="username"
+                [(ngModel)]="registrationData.username"
+                required
+                #username="ngModel"
+                [class.error]="username.invalid && username.touched"
+                placeholder="Choose a username"
+              >
+              <div *ngIf="username.invalid && username.touched" class="error-message">
+                Username is required
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="password">Password *</label>
+              <input 
+                type="password" 
+                id="password" 
+                name="password"
+                [(ngModel)]="registrationData.password"
+                required
+                minlength="8"
+                pattern="^(?=.*[0-9])(?=.*[!@#$%^&*]).{8,}$"
+                #password="ngModel"
+                [class.error]="password.invalid && password.touched"
+                placeholder="Min 8 chars, 1 number, 1 special char"
+              >
+              <div *ngIf="password.invalid && password.touched" class="error-message">
+                <span *ngIf="password.errors?.['required']">Password is required</span>
+                <span *ngIf="password.errors?.['minlength']">Password must be at least 8 characters</span>
+                <span *ngIf="password.errors?.['pattern']">Password must contain at least 1 number and 1 special character</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="confirmPassword">Confirm Password *</label>
+            <input 
+              type="password" 
+              id="confirmPassword" 
+              name="confirmPassword"
+              [(ngModel)]="registrationData.confirmPassword"
+              required
+              #confirmPassword="ngModel"
+              [class.error]="confirmPassword.invalid && confirmPassword.touched"
+              placeholder="Confirm your password"
+            >
+            <div *ngIf="confirmPassword.invalid && confirmPassword.touched" class="error-message">
+              Please confirm your password
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h2>Personal Information</h2>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">First Name *</label>
+              <input 
+                type="text" 
+                id="firstName" 
+                name="firstName"
+                [(ngModel)]="registrationData.firstName"
+                required
+                #firstName="ngModel"
+                [class.error]="firstName.invalid && firstName.touched"
+              >
+              <div *ngIf="firstName.invalid && firstName.touched" class="error-message">
+                First name is required
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="lastName">Last Name *</label>
+              <input 
+                type="text" 
+                id="lastName" 
+                name="lastName"
+                [(ngModel)]="registrationData.lastName"
+                required
+                #lastName="ngModel"
+                [class.error]="lastName.invalid && lastName.touched"
+              >
+              <div *ngIf="lastName.invalid && lastName.touched" class="error-message">
+                Last name is required
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Email *</label>
+              <input 
+                type="email" 
+                id="email" 
+                name="email"
+                [(ngModel)]="registrationData.email"
+                required
+                email
+                #email="ngModel"
+                [class.error]="email.invalid && email.touched"
+              >
+              <div *ngIf="email.invalid && email.touched" class="error-message">
+                <span *ngIf="email.errors?.['required']">Email is required</span>
+                <span *ngIf="email.errors?.['email']">Please enter a valid email</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone *</label>
+              <input 
+                type="tel" 
+                id="phone" 
+                name="phone"
+                [(ngModel)]="registrationData.phone"
+                required
+                pattern="^[0-9]{10}$"
+                #phone="ngModel"
+                [class.error]="phone.invalid && phone.touched"
+                placeholder="e.g., 9876543210"
+              >
+              <div *ngIf="phone.invalid && phone.touched" class="error-message">
+                <span *ngIf="phone.errors?.['required']">Phone number is required</span>
+                <span *ngIf="phone.errors?.['pattern']">Phone must be exactly 10 digits</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="SSN">SSN *</label>
+            <input 
+              type="text" 
+              id="ssn" 
+              name="ssn"
+              [(ngModel)]="registrationData.ssn"
+              required
+              pattern="^[0-9]{12}$"
+              #ssn="ngModel"
+              [class.error]="ssn.invalid && ssn.touched"
+              placeholder="12 digits only (e.g., 123456789012)"
+            >
+            <div *ngIf="ssn.invalid && ssn.touched" class="error-message">
+              <span *ngIf="ssn.errors?.['required']">SSN is required</span>
+              <span *ngIf="ssn.errors?.['pattern']">SSN must be exactly 12 digits</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h2>Address</h2>
+          
+          <div class="form-group">
+            <label for="address">Street Address *</label>
+            <input 
+              type="text" 
+              id="address" 
+              name="address"
+              [(ngModel)]="registrationData.address"
+              required
+              #address="ngModel"
+              [class.error]="address.invalid && address.touched"
+            >
+            <div *ngIf="address.invalid && address.touched" class="error-message">
+              Street address is required
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="city">City *</label>
+              <input 
+                type="text" 
+                id="city" 
+                name="city"
+                [(ngModel)]="registrationData.city"
+                required
+                #city="ngModel"
+                [class.error]="city.invalid && city.touched"
+              >
+              <div *ngIf="city.invalid && city.touched" class="error-message">
+                City is required
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="state">State *</label>
+              <input 
+                type="text" 
+                id="state" 
+                name="state"
+                [(ngModel)]="registrationData.state"
+                required
+                #state="ngModel"
+                [class.error]="state.invalid && state.touched"
+                placeholder="e.g., MH, UP, KA"
+              >
+              <div *ngIf="state.invalid && state.touched" class="error-message">
+                State is required
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="postalCode">Postal Code *</label>
+            <input 
+              type="text" 
+              id="postalCode" 
+              name="postalCode"
+              [(ngModel)]="registrationData.postalCode"
+              required
+              #postalCode="ngModel"
+              [class.error]="postalCode.invalid && postalCode.touched"
+              placeholder="123456"
+            >
+            <div *ngIf="postalCode.invalid && postalCode.touched" class="error-message">
+              Postal code must be exactly 6 digits
+            </div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" (click)="goBack()" class="btn-secondary">Cancel</button>
+          <button type="submit" [disabled]="registrationForm.invalid || isLoading" class="btn-primary">
+            {{ isLoading ? 'Registering...' : 'Register Customer' }}
+          </button>
+        </div>
+      </form>
+
+      <!-- Edit/Create Form (existing code for admin use) -->
+      <form *ngIf="!isRegistrationMode" (ngSubmit)="onSubmit()" #customerForm="ngForm" class="form-container">
+        <!-- Keep the existing form structure for edit/create mode -->
+        <div class="form-section">
+          <h2>Personal Information</h2>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="editFirstName">First Name *</label>
+              <input 
+                type="text" 
+                id="editFirstName" 
+                name="editFirstName"
+                [(ngModel)]="customer.user.firstName"
+                required
+                #editFirstName="ngModel"
+                [class.error]="editFirstName.invalid && editFirstName.touched"
+              >
+              <div *ngIf="editFirstName.invalid && editFirstName.touched" class="error-message">
+                First name is required
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="editLastName">Last Name *</label>
+              <input 
+                type="text" 
+                id="editLastName" 
+                name="editLastName"
+                [(ngModel)]="customer.user.lastName"
+                required
+                #editLastName="ngModel"
+                [class.error]="editLastName.invalid && editLastName.touched"
+              >
+              <div *ngIf="editLastName.invalid && editLastName.touched" class="error-message">
+                Last name is required
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="editEmail">Email *</label>
+              <input 
+                type="email" 
+                id="editEmail" 
+                name="editEmail"
+                [(ngModel)]="customer.user.email"
+                required
+                email
+                #editEmail="ngModel"
+                [class.error]="editEmail.invalid && editEmail.touched"
+              >
+              <div *ngIf="editEmail.invalid && editEmail.touched" class="error-message">
+                <span *ngIf="editEmail.errors?.['required']">Email is required</span>
+                <span *ngIf="editEmail.errors?.['email']">Please enter a valid email</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="editPhone">Phone *</label>
+              <input 
+                type="tel" 
+                id="editPhone" 
+                name="editPhone"
+                [(ngModel)]="customer.user.phone"
+                required
+                #editPhone="ngModel"
+                [class.error]="editPhone.invalid && editPhone.touched"
+                placeholder="+91-9876543210"
+              >
+              <div *ngIf="editPhone.invalid && editPhone.touched" class="error-message">
+                Phone number is required
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="editSsn">SSN *</label>
+              <input 
+                type="text" 
+                id="editSsn" 
+                name="editSsn"
+                [(ngModel)]="customer.ssn"
+                required
+                #editSsn="ngModel"
+                [class.error]="editSsn.invalid && editSsn.touched"
+                placeholder="***-**-1234"
+              >
+              <div *ngIf="editSsn.invalid && editSsn.touched" class="error-message">
+                SSN is required
+              </div>
+            </div>
+
+
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h2>Address</h2>
+          
+          <div class="form-group">
+            <label for="editStreet">Street Address *</label>
+            <input 
+              type="text" 
+              id="editStreet" 
+              name="editStreet"
+              [(ngModel)]="customer.address"
+              required
+              #editStreet="ngModel"
+              [class.error]="editStreet.invalid && editStreet.touched"
+            >
+            <div *ngIf="editStreet.invalid && editStreet.touched" class="error-message">
+              Street address is required
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="editCity">City *</label>
+              <input 
+                type="text" 
+                id="editCity" 
+                name="editCity"
+                [(ngModel)]="customer.city"
+                required
+                #editCity="ngModel"
+                [class.error]="editCity.invalid && editCity.touched"
+              >
+              <div *ngIf="editCity.invalid && editCity.touched" class="error-message">
+                City is required
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="editState">State *</label>
+              <input 
+                type="text" 
+                id="editState" 
+                name="editState"
+                [(ngModel)]="customer.state"
+                required
+                #editState="ngModel"
+                [class.error]="editState.invalid && editState.touched"
+                placeholder="e.g., MH, UP, KA"
+              >
+              <div *ngIf="editState.invalid && editState.touched" class="error-message">
+                State is required
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="editZipCode">Zip Code *</label>
+              <input 
+                type="text" 
+                id="editZipCode" 
+                name="editZipCode"
+                [(ngModel)]="customer.postalCode"
+                required
+                #editZipCode="ngModel"
+                [class.error]="editZipCode.invalid && editZipCode.touched"
+                placeholder="12345"
+              >
+              <div *ngIf="editZipCode.invalid && editZipCode.touched" class="error-message">
+                Zip code is required
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="editCountry">Country *</label>
+              <input 
+                type="text" 
+                id="editCountry" 
+                name="editCountry"
+                [(ngModel)]="customer.country"
+                required
+                #editCountry="ngModel"
+                [class.error]="editCountry.invalid && editCountry.touched"
+                value="India"
+              >
+              <div *ngIf="editCountry.invalid && editCountry.touched" class="error-message">
+                Country is required
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h2>Status</h2>
+          
+          <div class="form-group">
+            <label class="checkbox-label">
+              <input 
+                type="checkbox" 
+                name="editIsActive"
+                [(ngModel)]="customer.user.isActive"
+              >
+              Customer is Active
+            </label>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" (click)="goBack()" class="btn-secondary">Cancel</button>
+          <button type="submit" [disabled]="customerForm.invalid || isLoading" class="btn-primary">
+            {{ isLoading ? 'Saving...' : (isEditMode ? 'Update Customer' : 'Create Customer') }}
+          </button>
+        </div>
+      </form>
+    </div>
+  

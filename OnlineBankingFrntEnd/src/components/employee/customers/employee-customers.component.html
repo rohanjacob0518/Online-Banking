@@ -1,0 +1,362 @@
+<div class="employee-customers">
+  <div class="header-section">
+    <h2>Customer Management</h2>
+    <div class="header-actions">
+  
+      <div class="search-section">
+        <input 
+          type="text" 
+          [(ngModel)]="searchTerm" 
+          placeholder="Search by name, SSN, phone, or email..."
+          (input)="searchCustomers()"
+          class="search-input">
+        <button (click)="searchCustomers()" class="search-btn">Search</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Success Message -->
+  <!-- <div *ngIf="successMessage" class="success-message">
+    {{ successMessage }}
+  </div> -->
+
+  <!-- Loading Spinner -->
+  <div *ngIf="isLoading" class="loading-spinner">
+    Loading customers...
+  </div>
+
+  <!-- Customer Table -->
+  <div class="table-container" *ngIf="!isLoading">
+    <table class="customer-table">
+      <thead>
+        <tr>
+          <th>User ID</th>
+          <th>Name</th>
+          <th>SSN</th>
+          <th>Phone</th>
+          <th>Status</th>
+          <th>Email</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let customer of filteredCustomers" class="customer-row">
+          <!-- User ID -->
+          <td>{{ customer.customerId }}</td>
+
+          <!-- Name -->
+          <td>{{ customer.firstName }} {{ customer.lastName }}</td>
+
+          <!-- SSN -->
+          <td>{{ customer.ssn }}</td>
+
+          <!-- Phone -->
+          <td>{{ customer.phone }}</td>
+
+          <!-- Status -->
+          <td>
+            <span [class]="getStatusClass(customer.isActive)" class="status-badge clickable-status" (click)="toggleCustomerActiveStatus(customer)">
+              {{ getStatusText(customer.isActive) }}
+            </span>
+          </td>
+
+          <!-- Email -->
+          <td>{{ customer.email }}</td>
+
+          <!-- Actions -->
+          <td class="actions-cell">
+            <button (click)="viewCustomerDetails(customer)" class="btn-view">View</button>
+            <button *ngIf="customer.isActive" 
+                    (click)="deactivateCustomer(customer)" 
+                    class="btn-deactivate">
+              Deactivate
+            </button>
+            <button *ngIf="!customer.isActive" 
+                    (click)="activateCustomer(customer)" 
+                    class="btn-activate">
+              Activate
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- No Customers Message -->
+  <div *ngIf="!isLoading && filteredCustomers.length === 0" class="no-customers">
+    <p>No customers found.</p>
+  </div>
+
+  <!-- Customer Details Modal -->
+  <div *ngIf="showCustomerModal" class="modal-overlay" (click)="closeCustomerModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>Customer Details</h3>
+        <button class="close-btn" (click)="closeCustomerModal()">&times;</button>
+      </div>
+      
+      <div class="modal-body" *ngIf="selectedCustomer">
+        <!-- Edit Message -->
+        <div *ngIf="editMessage" class="edit-message" [class]="editMessageClass">
+          {{ editMessage }}
+        </div>
+
+        <!-- Customer Details (View Mode) -->
+        <div class="customer-details" *ngIf="!isEditing">
+          <div class="detail-row">
+            <div class="detail-label">Customer ID:</div>
+            <div class="detail-value">{{ selectedCustomer.customerId }}</div>
+          </div>
+          
+          <div class="detail-row">
+            <div class="detail-label">Username:</div>
+            <div class="detail-value">{{ selectedCustomer.username }}</div>
+          </div>
+          
+          <div class="detail-row">
+            <div class="detail-label">Full Name:</div>
+            <div class="detail-value">{{ selectedCustomer.firstName }} {{ selectedCustomer.lastName }}</div>
+          </div>
+          
+          <div class="detail-row">
+            <div class="detail-label">SSN:</div>
+            <div class="detail-value">{{ selectedCustomer.ssn }}</div>
+          </div>
+          
+          <div class="detail-row">
+            <div class="detail-label">Email:</div>
+            <div class="detail-value">{{ selectedCustomer.email }}</div>
+          </div>
+          
+          <div class="detail-row">
+            <div class="detail-label">Phone:</div>
+            <div class="detail-value">{{ selectedCustomer.phone }}</div>
+          </div>
+          
+          <div class="detail-row">
+            <div class="detail-label">Address:</div>
+            <div class="detail-value">
+              {{ selectedCustomer.address.street }}, {{ selectedCustomer.address.city }}, 
+              {{ selectedCustomer.address.state }} {{ selectedCustomer.address.zipCode }}, 
+              {{ selectedCustomer.address.country }}
+            </div>
+          </div>
+          
+          <div class="detail-row">
+            <div class="detail-label">Status:</div>
+            <div class="detail-value">
+              <span [class]="getStatusClass(selectedCustomer.isActive)" class="status-badge">
+                {{ selectedCustomer.isActive ? 'Active' : 'Inactive' }}
+              </span>
+            </div>
+          </div>
+          
+          
+          <div class="detail-row">
+            <div class="detail-label">Role:</div>
+            <div class="detail-value">{{ selectedCustomer.roleName }}</div>
+          </div>
+        </div>
+
+        <!-- Edit Form -->
+        <div class="edit-form" *ngIf="isEditing">
+          <form [formGroup]="editForm" class="customer-edit-form">
+            <div class="form-section">
+              <h4>Personal Information</h4>
+              
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="firstName">First Name *</label>
+                  <input 
+                    id="firstName"
+                    type="text" 
+                    formControlName="firstName" 
+                    [class.invalid]="isFieldInvalid('firstName')"
+                    placeholder="Enter first name" />
+                  <div *ngIf="isFieldInvalid('firstName')" class="error-text">
+                    {{ getFieldError('firstName') }}
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="lastName">Last Name *</label>
+                  <input 
+                    id="lastName"
+                    type="text" 
+                    formControlName="lastName" 
+                    [class.invalid]="isFieldInvalid('lastName')"
+                    placeholder="Enter last name" />
+                  <div *ngIf="isFieldInvalid('lastName')" class="error-text">
+                    {{ getFieldError('lastName') }}
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="email">Email *</label>
+                  <input 
+                    id="email"
+                    type="email" 
+                    formControlName="email" 
+                    [class.invalid]="isFieldInvalid('email')"
+                    placeholder="Enter email address" />
+                  <div *ngIf="isFieldInvalid('email')" class="error-text">
+                    {{ getFieldError('email') }}
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="phone">Phone *</label>
+                  <input 
+                    id="phone"
+                    type="tel" 
+                    formControlName="phone" 
+                    [class.invalid]="isFieldInvalid('phone')"
+                    placeholder="e.g., 9876543210" />
+                  <div *ngIf="isFieldInvalid('phone')" class="error-text">
+                    {{ getFieldError('phone') }}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h4>Address Information</h4>
+              
+              <div class="form-group">
+                <label for="address">Address *</label>
+                <textarea 
+                  id="address"
+                  formControlName="address" 
+                  [class.invalid]="isFieldInvalid('address')"
+                  placeholder="Enter full address"
+                  rows="3"></textarea>
+                <div *ngIf="isFieldInvalid('address')" class="error-text">
+                  {{ getFieldError('address') }}
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="city">City *</label>
+                  <input 
+                    id="city"
+                    type="text" 
+                    formControlName="city" 
+                    [class.invalid]="isFieldInvalid('city')"
+                    placeholder="Enter city" />
+                  <div *ngIf="isFieldInvalid('city')" class="error-text">
+                    {{ getFieldError('city') }}
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="state">State *</label>
+                  <input 
+                    id="state"
+                    type="text" 
+                    formControlName="state" 
+                    [class.invalid]="isFieldInvalid('state')"
+                    placeholder="Enter state" />
+                  <div *ngIf="isFieldInvalid('state')" class="error-text">
+                    {{ getFieldError('state') }}
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="postalCode">Postal Code *</label>
+                <input 
+                  id="postalCode"
+                  type="text" 
+                  formControlName="postalCode" 
+                  [class.invalid]="isFieldInvalid('postalCode')"
+                  placeholder="Enter postal code" />
+                <div *ngIf="isFieldInvalid('postalCode')" class="error-text">
+                  {{ getFieldError('postalCode') }}
+                </div>
+              </div>
+            </div>
+
+            <!-- Read-only fields (SSN and Username) -->
+            <div class="form-section">
+              <h4>Read-Only Information</h4>
+              
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Username</label>
+                  <input type="text" [value]="selectedCustomer.username" readonly class="readonly-input" />
+                  <small class="form-text">Username cannot be changed</small>
+                </div>
+
+                <div class="form-group">
+                  <label>SSN</label>
+                  <input type="text" [value]="selectedCustomer.ssn" readonly class="readonly-input" />
+                  <small class="form-text">SSN cannot be changed</small>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+      
+      <div class="modal-footer">
+        <div *ngIf="!isEditing">
+          <button class="btn-edit" (click)="startEdit(selectedCustomer)">Edit Details</button>
+          <button class="btn-close" (click)="closeCustomerModal()">Close</button>
+        </div>
+        
+        <div *ngIf="isEditing">
+          <button class="btn-save" (click)="saveCustomerDetails()">Save Changes</button>
+          <button class="btn-cancel" (click)="cancelEdit()">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Dialog -->
+  <div *ngIf="showConfirmDialog" class="modal-overlay" (click)="closeConfirmDialog()">
+    <div class="modal-content confirmation-dialog" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>Confirm Action</h3>
+        <button class="close-btn" (click)="closeConfirmDialog()">&times;</button>
+      </div>
+      
+      <div class="modal-body" *ngIf="customerToToggle && confirmAction">
+        <div class="confirmation-message">
+          <p *ngIf="confirmAction === 'deactivate'">
+            Are you sure you want to <strong>deactivate</strong> the account for 
+            <strong>{{ customerToToggle.firstName }} {{ customerToToggle.lastName }}</strong>?
+          </p>
+          <p *ngIf="confirmAction === 'activate'">
+            Are you sure you want to <strong>activate</strong> the account for 
+            <strong>{{ customerToToggle.firstName }} {{ customerToToggle.lastName }}</strong>?
+          </p>
+          
+          <div class="note" *ngIf="confirmAction === 'deactivate'">
+            <small><em>Note: The account will be marked as inactive but all data will be preserved in the database.</em></small>
+          </div>
+        </div>
+      </div>
+      
+      <div class="modal-footer">
+        <button class="btn-cancel" (click)="closeConfirmDialog()">Cancel</button>
+        <button 
+          class="btn-confirm" 
+          [class.btn-deactivate]="confirmAction === 'deactivate'"
+          [class.btn-activate]="confirmAction === 'activate'"
+          (click)="confirmToggleStatus()">
+          {{ confirmAction === 'deactivate' ? 'Deactivate' : 'Activate' }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+</div>

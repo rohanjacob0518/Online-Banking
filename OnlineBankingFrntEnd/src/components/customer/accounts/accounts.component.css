@@ -1,0 +1,390 @@
+.accounts-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.page-header {
+  text-align: center;
+  margin-bottom: 30px;
+  padding: 20px;
+  background: #f8f9fa;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+}
+
+.page-header h1 {
+  margin: 0 0 10px 0;
+  font-size: 2rem;
+  color: #333;
+}
+
+.page-header p {
+  margin: 0 0 15px 0;
+  color: #666;
+}
+
+.refresh-btn {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background-color 0.2s;
+}
+
+.refresh-btn:hover {
+  background: #0056b3;
+}
+
+/* Loading State */
+.loading-state {
+  text-align: center;
+  padding: 40px;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #007bff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 20px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Error Message */
+.error-message {
+  background: #f8d7da;
+  color: #721c24;
+  padding: 15px;
+  border: 1px solid #f5c6cb;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.retry-btn {
+  background: #dc3545;
+  color: white;
+  border: none;
+  padding: 5px 15px;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-left: auto;
+}
+
+.retry-btn:hover {
+  background: #c82333;
+}
+
+/* No Accounts */
+.no-accounts {
+  text-align: center;
+  padding: 60px 20px;
+  background: #f8f9fa;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+}
+
+.no-accounts-icon {
+  font-size: 4rem;
+  margin-bottom: 20px;
+}
+
+.no-accounts h3 {
+  margin: 0 0 10px 0;
+  color: #333;
+}
+
+.no-accounts p {
+  margin: 0;
+  color: #666;
+}
+
+/* Accounts Table */
+.accounts-table-container {
+  margin-bottom: 30px;
+}
+
+.accounts-table-container h3 {
+  margin: 0 0 20px 0;
+  color: #333;
+  font-size: 1.5rem;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.accounts-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  font-size: 0.9rem;
+}
+
+.accounts-table th {
+  background: #f8f9fa;
+  padding: 15px 12px;
+  text-align: left;
+  font-weight: 600;
+  color: #333;
+  border-bottom: 2px solid #dee2e6;
+  white-space: nowrap;
+}
+
+.accounts-table td {
+  padding: 15px 12px;
+  border-bottom: 1px solid #f1f3f4;
+  vertical-align: middle;
+}
+
+.accounts-table tr:last-child td {
+  border-bottom: none;
+}
+
+.accounts-table tr:hover {
+  background: #f8f9fa;
+}
+
+/* Account Type Badges */
+.type-badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  display: inline-block;
+  min-width: 80px;
+  text-align: center;
+}
+
+.type-savings {
+  background: #d1ecf1;
+  color: #0c5460;
+}
+
+.type-checking {
+  background: #d4edda;
+  color: #155724;
+}
+
+.type-business {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.type-fixed_deposit {
+  background: #e2e3e5;
+  color: #383d41;
+}
+
+/* Account Number */
+.masked-number {
+  font-family: 'Courier New', monospace;
+  font-size: 1.1rem;
+  color: #007bff;
+  font-weight: bold;
+  cursor: help;
+}
+
+/* Balance */
+.balance-amount {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #28a745;
+}
+
+.balance-amount.negative {
+  color: #dc3545;
+}
+
+/* Status Badges */
+.status-badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  display: inline-block;
+  min-width: 70px;
+  text-align: center;
+}
+
+.status-active {
+  background: #d4edda;
+  color: #155724;
+}
+
+.status-inactive {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+.status-frozen {
+  background: #fff3cd;
+  color: #856404;
+}
+
+/* Actions */
+.actions {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.action-btn {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.deposit-btn {
+  background: #28a745;
+  color: white;
+}
+
+.deposit-btn:hover {
+  background: #218838;
+  transform: scale(1.1);
+}
+
+.transfer-btn {
+  background: #007bff;
+  color: white;
+}
+
+.transfer-btn:hover {
+  background: #0056b3;
+  transform: scale(1.1);
+}
+
+.transactions-btn {
+  background: #6c757d;
+  color: white;
+}
+
+.transactions-btn:hover {
+  background: #545b62;
+  transform: scale(1.1);
+}
+
+/* Quick Actions */
+.quick-actions {
+  margin-top: 40px;
+  padding: 20px;
+  background: #f8f9fa;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+}
+
+.quick-actions h3 {
+  margin: 0 0 20px 0;
+  color: #333;
+  text-align: center;
+}
+
+.actions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+}
+
+.action-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  background: white;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  text-decoration: none;
+  color: #333;
+  transition: all 0.2s;
+}
+
+.action-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  border-color: #007bff;
+}
+
+.action-icon {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .accounts-page {
+    padding: 15px;
+  }
+  
+  .accounts-table th,
+  .accounts-table td {
+    padding: 10px 8px;
+    font-size: 0.8rem;
+  }
+  
+  .type-badge,
+  .status-badge {
+    padding: 4px 8px;
+    font-size: 0.7rem;
+    min-width: 60px;
+  }
+  
+  .actions {
+    flex-direction: column;
+    gap: 4px;
+  }
+  
+  .action-btn {
+    width: 35px;
+    height: 35px;
+    font-size: 1rem;
+  }
+  
+  .actions-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .accounts-table th,
+  .accounts-table td {
+    padding: 8px 6px;
+    font-size: 0.75rem;
+  }
+  
+  .type-badge,
+  .status-badge {
+    padding: 3px 6px;
+    font-size: 0.65rem;
+    min-width: 50px;
+  }
+  
+  .masked-number {
+    font-size: 0.9rem;
+  }
+}

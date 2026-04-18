@@ -1,0 +1,59 @@
+<div class="dashboard">
+  <div class="dashboard-header">
+    <h1>Employee Dashboard</h1>
+    <p>Manage customers, accounts, and transactions efficiently</p>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="quick-actions">
+    <div class="action-grid">
+      <!-- Customers -->
+      <a routerLink="/employee/customers" class="action-card">
+        <div class="action-icon">👥</div>
+        <h3>Customers</h3>
+        <p>Manage customer profiles</p>
+        <button class="go-btn">Go to Customers</button>
+      </a>
+
+      <!-- Add Customer -->
+      <a routerLink="/employee/add-customer" class="action-card">
+        <div class="action-icon">➕</div>
+        <h3>Add Customer</h3>
+        <p>Create new customer accounts and profiles</p>
+        <button class="go-btn">Add Customer</button>
+      </a>
+
+      <!-- Accounts -->
+      <a routerLink="/employee/accounts" class="action-card">
+        <div class="action-icon">🏦</div>
+        <h3>View Accounts</h3>
+        <p>View and manage existing customer accounts</p>
+        <button class="go-btn">View Accounts</button>
+      </a>
+
+      <!-- Create Account -->
+      <a routerLink="/employee/create-account" class="action-card">
+        <div class="action-icon">➕</div>
+        <h3>Create Account</h3>
+        <p>Create new bank accounts for customers</p>
+        <button class="go-btn">Create Account</button>
+      </a>
+
+      <!-- History -->
+      <a routerLink="/employee/transactions" class="action-card">
+        <div class="action-icon">📊</div>
+        <h3>Transaction History</h3>
+        <p>View deposits, withdrawals, and transfers</p>
+        <button class="go-btn">View History</button>
+      </a>
+
+      <!-- Customer Search -->
+      <a routerLink="/employee/customer-search" class="action-card">
+        <div class="action-icon">🔍</div>
+        <h3>Customer Search</h3>
+        <p>Search customers by name, SSN, status, and city</p>
+        <button class="go-btn">Search Customers</button>
+      </a>
+    </div>
+  </div>
+</div>

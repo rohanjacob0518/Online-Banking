@@ -1,0 +1,80 @@
+<div class="audit-logs-page">
+  <div class="header-section">
+    <h2>Audit Logs</h2>
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Loading Spinner -->
+  <div *ngIf="isLoading" class="loading-spinner">
+    Loading audit logs...
+  </div>
+
+  <!-- Audit Logs Table -->
+  <div class="table-container" *ngIf="!isLoading && filteredLogs.length > 0">
+
+    <table class="audit-table">
+      <thead>
+        <tr>
+          <th>Log ID</th>
+          <th>User Information</th>
+          <th>Action</th>
+          <th>Table</th>
+          <th>Record ID</th>
+          <th>Modified By</th>
+          <th>Timestamp</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let log of filteredLogs" class="audit-row">
+          <!-- Log ID -->
+          <td>{{ log.logId }}</td>
+
+          <!-- User Information -->
+          <td class="user-info">
+            <div class="user-details">
+              <div class="user-info">
+                <strong>{{ log.user.username }}</strong>
+                
+              </div>
+            </div>
+          </td>
+
+          <!-- Action -->
+          <td>
+            <span [class]="getActionClass(log.action)" class="action-badge">
+              {{ log.action }}
+            </span>
+          </td>
+
+          <!-- Table Name -->
+          <td>{{ log.tableName }}</td>
+
+          <!-- Record ID -->
+          <td>{{ log.recordId }}</td>
+
+          <!-- Modified By -->
+          <td>{{ log.modifiedBy }}</td>
+
+          <!-- Timestamp -->
+          <td>{{ log.timestamp ? formatDate(log.timestamp) : 'N/A' }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+
+  </div>
+
+  <!-- No Logs Message -->
+  <div *ngIf="!isLoading && auditLogs.length === 0" class="no-logs">
+    <p>No audit logs available.</p>
+  </div>
+  
+  <!-- No Filtered Results Message -->
+  <div *ngIf="!isLoading && auditLogs.length > 0 && filteredLogs.length === 0" class="no-logs">
+    <p>No audit logs match the current filters. <button type="button" class="btn-link" (click)="clearFilters()">Clear filters</button> to see all logs.</p>
+  </div>
+</div>

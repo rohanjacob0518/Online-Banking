@@ -1,0 +1,16 @@
+<div class="card">
+  <h2>Statements</h2>
+  <div *ngIf="loading">Loading...</div>
+  <table *ngIf="!loading && items.length">
+    <thead><tr><th>Month</th><th>Year</th><th>Generated</th><th></th></tr></thead>
+    <tbody>
+      <tr *ngFor="let s of items">
+        <td>{{s.month}}</td>
+        <td>{{s.year}}</td>
+        <td>{{formatDate(s.generatedAt)}}</td>
+        <td><button (click)="download(s)">Download PDF</button></td>
+      </tr>
+    </tbody>
+  </table>
+  <div *ngIf="!loading && !items.length">No statements found.</div>
+</div>

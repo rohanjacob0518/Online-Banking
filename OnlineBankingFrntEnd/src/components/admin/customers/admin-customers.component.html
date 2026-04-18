@@ -1,0 +1,257 @@
+<div class="customers-page">
+  <div class="header-section">
+    <h2>Manage Customers</h2>
+    <p class="subtitle">Add, edit, and manage customer accounts</p>
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Success Message -->
+  <div *ngIf="successMessage" class="success-message">
+    {{ successMessage }}
+  </div>
+
+  <!-- Loading Spinner -->
+  <div *ngIf="isLoading" class="loading-spinner">
+    Loading customers...
+  </div>
+
+  <!-- Add New Customer -->
+  <div class="add-customer-form" *ngIf="!isLoading">
+    <h3>Add New Customer</h3>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="username">Username *</label>
+        <input id="username" [(ngModel)]="newCustomer.username" placeholder="Username" required />
+      </div>
+      <div class="form-group">
+        <label for="password">Password *</label>
+        <input id="password" type="password" [(ngModel)]="newCustomer.password" placeholder="Password" required />
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="firstName">First Name *</label>
+        <input id="firstName" [(ngModel)]="newCustomer.firstName" placeholder="First Name" required />
+      </div>
+      <div class="form-group">
+        <label for="lastName">Last Name *</label>
+        <input id="lastName" [(ngModel)]="newCustomer.lastName" placeholder="Last Name" required />
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="email">Email *</label>
+        <input id="email" type="email" [(ngModel)]="newCustomer.email" placeholder="Email" required />
+      </div>
+      <div class="form-group">
+        <label for="phone">Phone *</label>
+        <input id="phone" [(ngModel)]="newCustomer.phone" placeholder="e.g., 9876543210" required />
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="ssn">SSN *</label>
+        <input id="ssn" [(ngModel)]="newCustomer.ssn" placeholder="SSN (12 digits)" required />
+      </div>
+      <div class="form-group">
+        <label for="address">Address *</label>
+        <input id="address" [(ngModel)]="newCustomer.address" placeholder="Address" required />
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="city">City *</label>
+        <input id="city" [(ngModel)]="newCustomer.city" placeholder="City" required />
+      </div>
+      <div class="form-group">
+        <label for="state">State *</label>
+        <input id="state" [(ngModel)]="newCustomer.state" placeholder="e.g., Maharashtra" required />
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="postalCode">Postal Code *</label>
+                    <input id="postalCode" [(ngModel)]="newCustomer.postalCode" placeholder="6 digits (e.g., 123456)" required />
+      </div>
+    </div>
+    <div class="form-actions">
+      <button type="button" (click)="addCustomer()" [disabled]="isLoading">Add Customer</button>
+      <button type="button" (click)="clearNewCustomerForm()">Clear Form</button>
+    </div>
+  </div>
+
+  <!-- Search and Filter -->
+  <div class="search-section" *ngIf="!isLoading && customers.length > 0">
+    <div class="search-box">
+      <input 
+        [(ngModel)]="searchTerm" 
+        (input)="filterCustomers()"
+        placeholder="Search customers by name, email, or phone..." 
+        class="search-input"
+      />
+    </div>
+  </div>
+
+  <!-- Customers Table -->
+  <div class="table-container" *ngIf="!isLoading && filteredCustomers.length > 0">
+    <table class="customers-table">
+      <thead>
+        <tr>
+          <th>Customer ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>SSN</th>
+          <th>Address</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let customer of filteredCustomers">
+          <td>{{ customer.customerId }}</td>
+
+          <!-- Name -->
+          <td>
+            <strong>{{ customer.firstName }} {{ customer.lastName }}</strong>
+            <br>
+            <small class="username">{{ customer.username }}</small>
+          </td>
+
+          <!-- Email -->
+          <td>{{ customer.email }}</td>
+
+          <!-- Phone -->
+          <td>{{ customer.phone }}</td>
+
+          <!-- SSN -->
+          <td>{{ customer.ssn }}</td>
+
+          <!-- Address -->
+          <td>
+            <div class="address-info">
+              <div>{{ customer.address.street }}</div>
+              <div>{{ customer.city }}, {{ customer.state }} {{ customer.postalCode }}</div>
+              <div>{{ customer.address.country }}</div>
+            </div>
+          </td>
+
+          <!-- Status -->
+          <td>
+            <span [class]="customer.isActive ? 'status-active' : 'status-inactive'" class="status-badge">
+              {{ customer.isActive ? 'Active' : 'Inactive' }}
+            </span>
+            <br>
+            <small class="verification-status">
+              {{ customer.isVerified ? 'Verified' : 'Not Verified' }}
+            </small>
+          </td>
+
+          <!-- Actions -->
+          <td>
+            <div class="action-buttons">
+              <button 
+                class="btn-edit" 
+                (click)="editCustomer(customer)"
+                [disabled]="editingCustomer !== null"
+              >
+                Edit
+              </button>
+              <button 
+                class="btn-delete" 
+                (click)="deleteCustomer(customer.customerId)"
+                [disabled]="editingCustomer !== null"
+              >
+                Delete
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Edit Customer Modal -->
+  <div class="modal-overlay" *ngIf="editingCustomer" (click)="cancelEdit()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>Edit Customer: {{ editingCustomer.firstName }} {{ editingCustomer.lastName }}</h3>
+        <button class="close-btn" (click)="cancelEdit()">&times;</button>
+      </div>
+      
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editFirstName">First Name *</label>
+            <input id="editFirstName" [(ngModel)]="editForm.firstName" placeholder="First Name" required />
+          </div>
+          <div class="form-group">
+            <label for="editLastName">Last Name *</label>
+            <input id="editLastName" [(ngModel)]="editForm.lastName" placeholder="Last Name" required />
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editEmail">Email *</label>
+            <input id="editEmail" type="email" [(ngModel)]="editForm.email" placeholder="Email" required />
+          </div>
+          <div class="form-group">
+            <label for="editPhone">Phone *</label>
+            <input id="editPhone" [(ngModel)]="editForm.phone" placeholder="e.g., 9876543210" required />
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editSsn">SSN</label>
+            <input id="editSsn" [(ngModel)]="editForm.ssn" placeholder="SSN" />
+          </div>
+          <div class="form-group">
+            <label for="editAddress">Address *</label>
+            <input id="editAddress" [(ngModel)]="editForm.address" placeholder="Address" required />
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editCity">City *</label>
+            <input id="editCity" [(ngModel)]="editForm.city" placeholder="City" required />
+          </div>
+          <div class="form-group">
+            <label for="editState">State *</label>
+            <input id="editState" [(ngModel)]="editForm.state" placeholder="e.g., Maharashtra" required />
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editPostalCode">Postal Code *</label>
+            <input id="editPostalCode" [(ngModel)]="editForm.postalCode" placeholder="6 digits (e.g., 123456)" required />
+          </div>
+        </div>
+      </div>
+      
+      <div class="modal-footer">
+        <button class="btn-save" (click)="updateCustomer()" [disabled]="isLoading">
+          {{ isLoading ? 'Saving...' : 'Save Changes' }}
+        </button>
+        <button class="btn-cancel" (click)="cancelEdit()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- No Customers Message -->
+  <div *ngIf="!isLoading && customers.length === 0" class="no-customers">
+    <p>No customers available.</p>
+  </div>
+  
+  <!-- No Search Results Message -->
+  <div *ngIf="!isLoading && customers.length > 0 && filteredCustomers.length === 0" class="no-customers">
+    <p>No customers match your search criteria.</p>
+  </div>
+</div>

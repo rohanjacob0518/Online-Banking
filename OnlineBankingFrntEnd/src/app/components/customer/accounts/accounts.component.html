@@ -1,0 +1,89 @@
+<div class="accounts-page">
+  <div class="page-header">
+    <h1>My Accounts</h1>
+    <p>View your account details and recent transactions</p>
+    <button (click)="refreshAccounts()" class="refresh-btn">🔄 Refresh Data</button>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading-state">
+    <div class="spinner"></div>
+    <p>Loading your accounts...</p>
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="errorMessage" class="error-message">
+    <span class="error-icon">❌</span>
+    {{ errorMessage }}
+    <button (click)="refreshAccounts()" class="retry-btn">Retry</button>
+  </div>
+
+  <!-- Accounts Table -->
+  <div *ngIf="!isLoading && !errorMessage" class="accounts-container">
+    <div *ngIf="accounts.length === 0" class="no-accounts">
+      <div class="no-accounts-icon">🏦</div>
+      <h3>No Accounts Found</h3>
+      <p>You don't have any accounts yet. Contact customer service to open an account.</p>
+    </div>
+
+    <div *ngIf="accounts.length > 0" class="accounts-table-container">
+      <h3>Account Summary</h3>
+      <div class="table-wrapper">
+        <table class="accounts-table">
+          <thead>
+            <tr>
+              <th>Account Type</th>
+              <th>Account Number</th>
+              <th>Balance</th>
+              <th>Minimum Balance</th>
+              <th>Status</th>
+              <th>Opening Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let account of accounts" class="account-row">
+              <td class="account-type">
+                <span class="type-badge type-{{ account.accountType.toLowerCase() }}">
+                  {{ getAccountTypeDisplayName(account.accountType) }}
+                </span>
+              </td>
+              <td class="account-number">
+                <span class="masked-number" title="Full Account Number: {{ account.accountNumber }}">
+                  {{ formatAccountNumber(account.accountNumber) }}
+                </span>
+              </td>
+              <td class="balance">
+                <span class="balance-amount" [class.negative]="account.balance < 0">
+                  {{ account.balance | currency:'INR':'symbol':'1.2-2' }}
+                </span>
+              </td>
+              <td class="min-balance">
+                {{ account.minBalance | currency:'INR':'symbol':'1.2-2' }}
+              </td>
+              <td class="status">
+                <span class="status-badge status-{{ account.status.toLowerCase() }}">
+                  {{ getStatusDisplayName(account.status) }}
+                </span>
+              </td>
+              <td class="opening-date">
+                {{ formatDate(account.openingDate) }}
+              </td>
+              <td class="actions">
+                <button routerLink="/customer/deposit" class="action-btn deposit-btn" title="Make a deposit">
+                  💰
+                </button>
+                <button routerLink="/customer/transfer" class="action-btn transfer-btn" title="Transfer money">
+                  💸
+                </button>
+                <button routerLink="/customer/transactions" class="action-btn transactions-btn" title="View transactions">
+                  📊
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

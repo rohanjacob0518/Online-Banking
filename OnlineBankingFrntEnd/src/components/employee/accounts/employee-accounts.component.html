@@ -1,0 +1,129 @@
+<div class="employee-accounts">
+  <div class="header-section">
+    <h2>Account Management</h2>
+    <div class="header-buttons">
+      <button (click)="goToCreateAccount()" class="btn-create">+ Create New Account</button>
+      <button (click)="refreshAccounts()" class="btn-refresh" [disabled]="loading">
+        <span *ngIf="!loading">🔄 Refresh</span>
+        <span *ngIf="loading">⏳ Refreshing...</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Filter Section -->
+  <div class="filter-section">
+    <div class="filter-controls">
+      <div class="filter-group">
+        <label for="accountTypeFilter">Filter by Account Type:</label>
+        <select 
+          id="accountTypeFilter" 
+          [(ngModel)]="selectedAccountType" 
+          (change)="onAccountTypeChange()"
+          class="filter-dropdown"
+        >
+          <option *ngFor="let option of getAccountTypeOptions()" [value]="option.value">
+            {{ option.label }}
+          </option>
+        </select>
+      </div>
+      <button (click)="resetFilter()" class="btn-reset">Reset Filter</button>
+    </div>
+    <div class="filter-info">
+      <span *ngIf="selectedAccountType">
+        Showing {{ filteredAccounts.length }} of {{ accounts.length }} accounts
+      </span>
+      <span *ngIf="!selectedAccountType">
+        Showing all {{ accounts.length }} accounts
+      </span>
+    </div>
+  </div>
+
+
+
+  <!-- Error Message -->
+  <div *ngIf="errorMessage" class="alert alert-danger">
+    <i class="fas fa-exclamation-triangle"></i>
+    {{ errorMessage }}
+  </div>
+
+  <!-- Success Message -->
+  <div *ngIf="successMessage" class="alert alert-success">
+    <i class="fas fa-check-circle"></i>
+    {{ successMessage }}
+  </div>
+
+
+    
+
+  <!-- Loading State -->
+  <div *ngIf="loading" class="loading-state">
+    <div class="spinner"></div>
+    <p>Loading accounts...</p>
+    <p class="loading-note">Please wait while we fetch all account data...</p>
+  </div>
+
+  <!-- Debug Info (remove in production) -->
+  <!-- <div class="debug-info" style="background: #f0f0f0; padding: 10px; margin: 10px 0; border-radius: 5px; font-family: monospace; font-size: 12px;">
+    <strong>Debug Info:</strong><br>
+    Loading: {{ loading }}<br>
+    Accounts Count: {{ accounts.length }}<br>
+    Error: {{ errorMessage || 'None' }}<br>
+    Success: {{ successMessage || 'None' }}
+  </div> -->
+
+  <!-- Accounts Table -->
+  <div *ngIf="!loading" class="accounts-container">
+    <h3>All Accounts <span class="account-count">({{ filteredAccounts.length }} accounts)</span></h3>
+    <div *ngIf="filteredAccounts.length === 0" class="no-accounts">
+      <p *ngIf="accounts.length === 0">No accounts found.</p>
+      <p *ngIf="accounts.length > 0 && selectedAccountType">No accounts found for the selected account type.</p>
+      <button (click)="refreshAccounts()" class="btn-refresh">🔄 Try Again</button>
+    </div>
+    
+    <div *ngIf="filteredAccounts.length > 0" class="table-wrapper">
+      <table class="accounts-table">
+        <thead>
+          <tr>
+            <th>Account ID</th>
+            <th>Account Number</th>
+            <th>Customer</th>
+            <th>Account Type</th>
+            <th>Balance</th>
+            <th>Status</th>
+            <th>Opening Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let account of filteredAccounts">
+            <td>{{ account.accountId }}</td>
+            <td>{{ account.accountNumber }}</td>
+            <td>{{ getCustomerName(account.customer?.customerId || 0) }}</td>
+            <td>{{ getAccountTypeLabel(account.accountType) }}</td>
+            <td>₹{{ account.balance }}</td>
+            <td>
+              <span class="status-badge status-{{ account.status.toLowerCase() }}">
+                {{ account.status }}
+              </span>
+            </td>
+            <td>{{ formatDate(account.openingDate) }}</td>
+            <td class="actions-cell">
+              <button 
+                *ngIf="account.status !== 'FROZEN' && account.status !== 'INACTIVE'"
+                (click)="freezeAccount(account.accountId)"
+                class="btn-freeze"
+                [disabled]="account.balance !== 0 || isFreezing(account.accountId)"
+                [title]="account.balance !== 0 ? 'Cannot freeze account with non-zero balance' : 'Freeze this account'"
+              >
+                <span *ngIf="!isFreezing(account.accountId)">🧊 Freeze</span>
+                <span *ngIf="isFreezing(account.accountId)">⏳ Freezing...</span>
+              </button>
+              <span *ngIf="account.status === 'FROZEN'" class="status-text">Already Frozen</span>
+              <span *ngIf="account.status === 'INACTIVE'" class="status-text">Account Closed</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
